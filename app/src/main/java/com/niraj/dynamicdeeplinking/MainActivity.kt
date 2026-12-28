@@ -1,5 +1,6 @@
 package com.niraj.dynamicdeeplinking
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -12,11 +13,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.niraj.dynamicdeeplinking.ui.theme.DynamicDeepLinkingTheme
 
 class MainActivity : ComponentActivity() {
@@ -41,21 +44,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onNewIntent(intent: android.content.Intent) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         deepLink = intent.data
     }
 }
 
-@androidx.compose.runtime.Composable
+@Composable
 private fun DeepLinkScreen(
     deepLink: Uri?,
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.padding(MaterialTheme.spacing.medium),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)
+        modifier = modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
             text = if (deepLink == null) "No deep link received" else "Deep link received",
@@ -69,7 +72,7 @@ private fun DeepLinkScreen(
 }
 
 @Preview(showBackground = true)
-@androidx.compose.runtime.Composable
+@Composable
 private fun DeepLinkScreenPreview() {
     DynamicDeepLinkingTheme {
         DeepLinkScreen(deepLink = Uri.parse("https://www.xyz.in/en/home"))
