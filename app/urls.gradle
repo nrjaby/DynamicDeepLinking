@@ -1,4 +1,5 @@
 ext {
+    // Hosts that should open the app through verified HTTPS App Links.
     urlList = [
             "www.xyz.in",
             "www.xyz1.in",
@@ -10,7 +11,7 @@ ext {
             "www.xyz7.in"
     ]
 
-    listOfDeepLinkUrls = new ArrayList<String>()
-    listOfDeepLinkUrls.add("/home")
+    // Paths are combined with each locale and configured host.
+    listOfDeepLinkUrls = ["/home"]
     locales = ["en", "fr"]
 }
