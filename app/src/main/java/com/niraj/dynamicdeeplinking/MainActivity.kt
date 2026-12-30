@@ -68,6 +68,21 @@ private fun DeepLinkScreen(
             text = deepLink?.toString() ?: "Open a configured HTTPS link to test this app.",
             style = MaterialTheme.typography.bodyLarge
         )
+        if (deepLink != null) {
+            Text(
+                text = if (DeepLinkValidator.isSupported(deepLink)) {
+                    "This link matches the configured deep-link routes."
+                } else {
+                    "This link does not match the configured hosts and routes."
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (DeepLinkValidator.isSupported(deepLink)) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.error
+                }
+            )
+        }
     }
 }
 
