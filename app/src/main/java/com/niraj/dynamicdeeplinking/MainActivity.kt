@@ -70,7 +70,7 @@ private fun DeepLinkScreen(
         )
         if (deepLink != null) {
             Text(
-                text = if (DeepLinkValidator.isSupported(deepLink)) {
+                text = if (DeepLinkValidator.isSupported(deepLink.toString())) {
                     "This link matches the configured deep-link routes."
                 } else {
                     "This link does not match the configured hosts and routes."
