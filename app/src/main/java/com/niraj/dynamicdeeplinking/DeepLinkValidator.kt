@@ -24,7 +24,7 @@ internal object DeepLinkValidator {
             .orEmpty()
 
         parsedUri.scheme.equals("https", ignoreCase = true) &&
-            parsedUri.host?.lowercase() in allowedHosts &&
+            parsedUri.host?.lowercase()?.let(allowedHosts::contains) == true &&
             pathSegments.size == 2 &&
             pathSegments[0] in allowedLocales &&
             pathSegments[1] == "home"
