@@ -69,14 +69,15 @@ private fun DeepLinkScreen(
             style = MaterialTheme.typography.bodyLarge
         )
         if (deepLink != null) {
+            val isSupported = DeepLinkValidator.isSupported(deepLink.toString())
             Text(
-                text = if (DeepLinkValidator.isSupported(deepLink.toString())) {
+                text = if (isSupported) {
                     "This link matches the configured deep-link routes."
                 } else {
                     "This link does not match the configured hosts and routes."
                 },
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (DeepLinkValidator.isSupported(deepLink)) {
+                color = if (isSupported) {
                     MaterialTheme.colorScheme.primary
                 } else {
                     MaterialTheme.colorScheme.error
