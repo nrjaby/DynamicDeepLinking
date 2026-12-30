@@ -1,6 +1,6 @@
 package com.niraj.dynamicdeeplinking
 
-import android.net.Uri
+import java.net.URI
 
 internal object DeepLinkValidator {
     private val allowedHosts = setOf(
@@ -16,12 +16,21 @@ internal object DeepLinkValidator {
 
     private val allowedLocales = setOf("en", "fr")
 
-    fun isSupported(uri: Uri): Boolean {
-        val pathSegments = uri.pathSegments
-        return uri.scheme.equals("https", ignoreCase = true) &&
-            uri.host?.lowercase() in allowedHosts &&
+    fun isSupported(uri: String): Boolean = try {
+        val parsedUri = URI(uri)
+        val pathSegments = parsedUri.path
+            ?.split("/")
+            ?.filter(String::isNotEmpty)
+            .orEmpty()
+
+        parsedUri.scheme.equals("https", ignoreCase = true) &&
+            parsedUri.host?.lowercase() in allowedHosts &&
             pathSegments.size == 2 &&
             pathSegments[0] in allowedLocales &&
             pathSegments[1] == "home"
+    } catch (_: IllegalArgumentException) {
+        false
+    } catch (_: java.net.URISyntaxException) {
+        false
     }
 }
