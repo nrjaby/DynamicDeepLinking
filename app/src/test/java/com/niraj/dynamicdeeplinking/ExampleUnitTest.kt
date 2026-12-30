@@ -1,17 +1,51 @@
 package com.niraj.dynamicdeeplinking
 
+import android.net.Uri
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
-import org.junit.Assert.*
+class DeepLinkValidatorTest {
 
-/**
- * Example local unit test, which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
-class ExampleUnitTest {
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun supportedHttpsLink_isAccepted() {
+        val uri = Uri.parse("https://www.xyz.in/en/home")
+
+        assertTrue(DeepLinkValidator.isSupported(uri))
+    }
+
+    @Test
+    fun supportedLocaleAndHost_areAccepted() {
+        val uri = Uri.parse("https://www.xyz7.in/fr/home")
+
+        assertTrue(DeepLinkValidator.isSupported(uri))
+    }
+
+    @Test
+    fun unsupportedScheme_isRejected() {
+        val uri = Uri.parse("http://www.xyz.in/en/home")
+
+        assertFalse(DeepLinkValidator.isSupported(uri))
+    }
+
+    @Test
+    fun unknownHost_isRejected() {
+        val uri = Uri.parse("https://example.com/en/home")
+
+        assertFalse(DeepLinkValidator.isSupported(uri))
+    }
+
+    @Test
+    fun unknownRoute_isRejected() {
+        val uri = Uri.parse("https://www.xyz.in/en/profile")
+
+        assertFalse(DeepLinkValidator.isSupported(uri))
+    }
+
+    @Test
+    fun extraPathSegment_isRejected() {
+        val uri = Uri.parse("https://www.xyz.in/en/home/extra")
+
+        assertFalse(DeepLinkValidator.isSupported(uri))
     }
 }
