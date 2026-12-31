@@ -8,43 +8,46 @@ class DeepLinkValidatorTest {
 
     @Test
     fun supportedHttpsLink_isAccepted() {
-        val uri = "https://www.xyz.in/en/home"
-
-        assertTrue(DeepLinkValidator.isSupported(uri))
+        assertTrue(DeepLinkValidator.isSupported("https://www.xyz.in/en/home"))
     }
 
     @Test
     fun supportedLocaleAndHost_areAccepted() {
-        val uri = "https://www.xyz7.in/fr/home"
+        assertTrue(DeepLinkValidator.isSupported("https://www.xyz7.in/fr/home"))
+    }
 
-        assertTrue(DeepLinkValidator.isSupported(uri))
+    @Test
+    fun queryParameters_areAccepted() {
+        assertTrue(DeepLinkValidator.isSupported("https://www.xyz.in/en/home?source=email"))
     }
 
     @Test
     fun unsupportedScheme_isRejected() {
-        val uri = "http://www.xyz.in/en/home"
-
-        assertFalse(DeepLinkValidator.isSupported(uri))
+        assertFalse(DeepLinkValidator.isSupported("http://www.xyz.in/en/home"))
     }
 
     @Test
     fun unknownHost_isRejected() {
-        val uri = "https://example.com/en/home"
-
-        assertFalse(DeepLinkValidator.isSupported(uri))
+        assertFalse(DeepLinkValidator.isSupported("https://example.com/en/home"))
     }
 
     @Test
     fun unknownRoute_isRejected() {
-        val uri = "https://www.xyz.in/en/profile"
-
-        assertFalse(DeepLinkValidator.isSupported(uri))
+        assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in/en/profile"))
     }
 
     @Test
     fun extraPathSegment_isRejected() {
-        val uri = "https://www.xyz.in/en/home/extra"
+        assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in/en/home/extra"))
+    }
 
-        assertFalse(DeepLinkValidator.isSupported(uri))
+    @Test
+    fun trailingSlash_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in/en/home/"))
+    }
+
+    @Test
+    fun malformedUri_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported("https://[invalid-host]/en/home"))
     }
 }
