@@ -22,6 +22,11 @@ class DeepLinkValidatorTest {
     }
 
     @Test
+    fun explicitHttpsPort_isAccepted() {
+        assertTrue(DeepLinkValidator.isSupported("https://www.xyz.in:443/en/home"))
+    }
+
+    @Test
     fun unsupportedScheme_isRejected() {
         assertFalse(DeepLinkValidator.isSupported("http://www.xyz.in/en/home"))
     }
@@ -44,6 +49,21 @@ class DeepLinkValidatorTest {
     @Test
     fun trailingSlash_isRejected() {
         assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in/en/home/"))
+    }
+
+    @Test
+    fun repeatedPathSeparator_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in/en//home"))
+    }
+
+    @Test
+    fun nonStandardPort_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in:8443/en/home"))
+    }
+
+    @Test
+    fun userInfo_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported("https://trusted@www.xyz.in/en/home"))
     }
 
     @Test
