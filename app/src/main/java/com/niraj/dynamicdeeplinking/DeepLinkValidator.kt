@@ -21,6 +21,7 @@ internal object DeepLinkValidator {
         val host = parsedUri.host?.lowercase()
 
         parsedUri.scheme.equals("https", ignoreCase = true) &&
+            host != null &&
             host in allowedHosts &&
             parsedUri.userInfo == null &&
             parsedUri.port in setOf(-1, 443) &&
