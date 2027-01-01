@@ -18,16 +18,15 @@ internal object DeepLinkValidator {
 
     fun isSupported(uri: String): Boolean = try {
         val parsedUri = URI(uri)
-        val pathSegments = parsedUri.path
-            ?.split("/")
-            ?.filter(String::isNotEmpty)
-            .orEmpty()
+        val host = parsedUri.host?.lowercase()
 
         parsedUri.scheme.equals("https", ignoreCase = true) &&
-            parsedUri.host?.lowercase()?.let(allowedHosts::contains) == true &&
-            pathSegments.size == 2 &&
-            pathSegments[0] in allowedLocales &&
-            pathSegments[1] == "home"
+            host in allowedHosts &&
+            parsedUri.userInfo == null &&
+            parsedUri.port in setOf(-1, 443) &&
+            parsedUri.rawPath?.let { path ->
+                allowedLocales.any { locale -> path == "/$locale/home" }
+            } == true
     } catch (_: IllegalArgumentException) {
         false
     } catch (_: java.net.URISyntaxException) {
