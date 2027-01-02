@@ -17,8 +17,18 @@ class DeepLinkValidatorTest {
     }
 
     @Test
+    fun hostMatching_isCaseInsensitive() {
+        assertTrue(DeepLinkValidator.isSupported("https://WWW.XYZ.IN/en/home"))
+    }
+
+    @Test
     fun queryParameters_areAccepted() {
         assertTrue(DeepLinkValidator.isSupported("https://www.xyz.in/en/home?source=email"))
+    }
+
+    @Test
+    fun fragment_isAccepted() {
+        assertTrue(DeepLinkValidator.isSupported("https://www.xyz.in/en/home#section"))
     }
 
     @Test
@@ -57,6 +67,11 @@ class DeepLinkValidatorTest {
     }
 
     @Test
+    fun encodedPathSeparator_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in/en%2Fhome"))
+    }
+
+    @Test
     fun nonStandardPort_isRejected() {
         assertFalse(DeepLinkValidator.isSupported("https://www.xyz.in:8443/en/home"))
     }
@@ -64,6 +79,16 @@ class DeepLinkValidatorTest {
     @Test
     fun userInfo_isRejected() {
         assertFalse(DeepLinkValidator.isSupported("https://trusted@www.xyz.in/en/home"))
+    }
+
+    @Test
+    fun relativeUri_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported("/en/home"))
+    }
+
+    @Test
+    fun blankUri_isRejected() {
+        assertFalse(DeepLinkValidator.isSupported(""))
     }
 
     @Test
